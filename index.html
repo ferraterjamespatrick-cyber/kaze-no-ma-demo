@@ -6,6 +6,7 @@
 <title>Kaze no Ma | Japanese Kitchen & Sushi</title>
 <meta name="description" content="A little pause in the middle of your day. Fresh sushi, slow-simmered ramen, and Japanese small plates at Kaze no Ma.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef0f1;--ink:#1d2433;--mut:#5a6272;--card:#fff;--line:#d5d9de;--indigo:#1f2a44;--onind:#f3f1ea;--match:#5f8a4a;--seal:#b3261e;--plate:#f4f1ea;
@@ -134,6 +135,10 @@ footer span{color:#f8f5ed;font-size:13px;letter-spacing:.2em}
 @media(max-width:820px){.hero{grid-template-columns:1fr;padding:58px 7vw 24px;gap:22px;min-height:0}.hero-copy{padding:12px 0 0}.hero-art{height:47vh;min-height:320px}.hero-note{margin-top:30px}.hero-foot{margin-top:10px;font-size:8px}.hero h1{font-size:clamp(58px,13vw,90px)}section{padding:70px 7vw}#order,#contact{padding:70px 7vw}}
 @media(max-width:520px){nav{padding:11px 5vw;gap:12px;min-height:66px}nav b{font-size:16px}nav a.hide{display:none}.cartbtn{padding:9px 11px;font-size:10px}.hero{padding-top:43px}.hero-art{min-height:290px;height:42vh}.hero-foot{letter-spacing:.08em}.hero-foot span:last-child{text-align:right}.hero-note{font-size:10px}.box{padding:18px}}
 @media(prefers-reduced-motion:reduce){.dish,.btn{transition:none}}
+.dish .pic{padding:0;background:#e9e2d7;overflow:hidden}
+.dish .pic .food-photo{width:100%;aspect-ratio:1.38;background-image:url("https://d8j0ntlcm91z4.cloudfront.net/user_3GsFiUsfxtkL8ktVNQ4bqdFfjbq/hf_20261206_044728_7a3d5045-b32d-44bc-8196-13b9ad5690cf.png");background-size:200% 200%;background-repeat:no-repeat;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.dish:hover .pic .food-photo{transform:scale(1.035)}
+@media(prefers-reduced-motion:reduce){.dish .pic .food-photo{transition:none}}
 </style>
 </head>
 <body>
@@ -257,7 +262,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function money(n){return"$"+n.toFixed(2)}
 function save(){try{localStorage.setItem("kaze_demo",JSON.stringify({o:store.orders,i:store.inq,r:store.rev,p:MENU.map(function(m){return m.price})}))}catch(e){}}
 (function load(){try{var d=JSON.parse(localStorage.getItem("kaze_demo")||"null");if(d){store.orders=d.o||[];store.inq=d.i||[];store.rev=d.r||store.rev;(d.p||[]).forEach(function(p,i){if(MENU[i]&&typeof p==="number")MENU[i].price=p})}}catch(e){}})();
-function plate(m){return'<svg viewBox="0 0 100 100" role="img" aria-label="'+esc(m.name)+' placeholder"><circle cx="50" cy="50" r="46" fill="var(--plate)"/><circle cx="50" cy="50" r="34" fill="'+m.a+'"/><circle cx="40" cy="44" r="10" fill="'+m.b+'"/><circle cx="61" cy="52" r="7" fill="'+m.b+'" opacity=".8"/><circle cx="48" cy="63" r="5" fill="#fff" opacity=".7"/></svg>'}
+function plate(m){var pos={"Sushi":"0% 0%","Ramen":"100% 0%","Small plates":"0% 100%","Sweets":"100% 100%"}[m.cat]||"0% 0%";return'<div class="food-photo" role="img" aria-label="'+esc(m.name)+' — sample food photo" style="background-position:'+pos+'"></div>'}
 function renderTabs(){$("tabs").innerHTML=CATS.map(function(c){return'<button class="tab" aria-pressed="'+(c===curCat)+'" data-c="'+c+'">'+c+'</button>'}).join("")}
 function renderMenu(){renderTabs();$("dishes").innerHTML=MENU.filter(function(m){return m.cat===curCat}).map(function(m){return'<article class="dish"><div class="pic">'+plate(m)+'</div><div class="body"><div class="row"><h3 style="font-size:18px">'+esc(m.name)+'</h3><span class="price">'+money(m.price)+'</span></div><span class="jp">'+m.jp+'</span><p>'+esc(m.desc)+'</p><button class="btn" data-add="'+m.id+'">Add to order</button></div></article>'}).join("")}
 function renderCart(){var ids=Object.keys(cart),t=0,n=0;
@@ -308,6 +313,7 @@ renderMenu();renderCart();renderRev();route();
 </script>
 </body>
 </html>
+
 
 
 
